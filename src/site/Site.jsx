@@ -58,7 +58,7 @@ export function SiteLayout() {
 
       <footer className="f">
         <div className="wrap">
-          <span>© {new Date().getFullYear()} Ayomide Taiwo · Lagos <span id="clock" /></span>
+          <span>© {new Date().getFullYear()} Ayomide Taiwo</span>
           <span><a className="link" href="/llms.txt">llms.txt</a></span>
         </div>
       </footer>
