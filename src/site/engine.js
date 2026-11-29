@@ -223,7 +223,7 @@ const HERO = [
     render: () => `
       <div class="hero h-canvas h-globe" id="top" style="height:100svh;overflow:hidden">
         <canvas aria-label="Globe with Lagos marked" role="img"></canvas>
-        <div class="copy"><h1>Ayomide<br>Taiwo</h1><p>AI-native software engineer in Lagos. I build <b>retrieval systems, LLM assistants and AI agents</b> for teams anywhere.</p>
+        <div class="copy"><h1>Ayomide<br>Taiwo</h1><p>AI-native software engineer. I build <b>AI products</b> that real teams rely on.</p>
           <div class="cta"><a class="btn solid" href="#work">Selected work</a><a class="btn" href="${RESUME}">Résumé</a></div></div>
         <div class="side"><b>Lagos, Nigeria</b><span id="gtime"></span> WAT · drag the globe</div>
       </div>`,
@@ -260,7 +260,7 @@ const HERO = [
       <div class="hero h-canvas h-photo" id="top" style="height:270vh"><div class="pin">
         <canvas aria-label="Photo of Ayomide that dissolves into particles and becomes a globe with Lagos marked as you scroll" role="img"></canvas>
         <div class="wrap hero-wrap">
-          <div class="copy"><h1>Ayomide<br>Taiwo</h1><p>AI-native software engineer in Lagos. I build <b>retrieval systems, LLM assistants and AI agents</b> for teams anywhere.</p>
+          <div class="copy"><h1>Ayomide<br>Taiwo</h1><p>AI-native software engineer. I build <b>AI products</b> that real teams rely on.</p>
             <div class="cta"><a class="btn solid" href="#work">Selected work</a><a class="btn" href="${RESUME}">Résumé</a></div></div>
           <div class="side" id="pside"><b>Scroll</b>to see where I work from</div>
         </div>
