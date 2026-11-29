@@ -410,7 +410,15 @@ footer.f .wrap { display: flex; justify-content: space-between; gap: 16px; flex-
 .roll > span { display: block; transition: transform .55s var(--ease); }
 .roll > span + span { position: absolute; left: 0; top: 100%; }
 .pn-cta:hover .roll > span { transform: translateY(-100%); }
-@media (max-width: 700px) { .pn-l, .pn-k { display: none; } }
+@media (max-width: 700px) {
+  .pn-k { display: none; }
+  .pillnav { top: 12px; max-width: calc(100vw - 20px); gap: 0; padding: 4px; }
+  .pn-mark { width: 28px; height: 28px; font-size: 13px; margin-right: 2px; }
+  .pn-l { padding: 6px 9px; font-size: 12.5px; white-space: nowrap; }
+  .pn-hl { top: 4px; height: 28px; }
+  .pn-cta { height: 28px; padding: 0 11px; font-size: 12.5px; white-space: nowrap; margin-left: 2px; }
+}
+@media (max-width: 380px) { .pn-mark { display: none; } }
 
 /* ---------- Photo to globe hero, locked to the page column ---------- */
 .h-photo .hero-wrap { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: clamp(56px, 11vh, 112px); pointer-events: none; z-index: 2; }
