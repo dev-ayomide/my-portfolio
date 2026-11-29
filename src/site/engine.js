@@ -578,7 +578,7 @@ const CONTACT = [
         <h2 data-rv>Building AI that has to work?</h2>
         <p data-rv>I'm open to AI engineering roles, remote or on-site, and I usually reply within a day.</p>
         <div class="cta" data-rv><button class="mail" id="cmail">${EMAIL}</button></div>
-        <div class="cta" data-rv><a class="btn" href="https://www.linkedin.com/in/taiwoayomide/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/dev-ayomide" target="_blank" rel="noopener">GitHub ↗</a><a class="btn" href="${RESUME}">Résumé</a></div>
+        <div class="cta" data-rv><a class="btn" href="https://www.linkedin.com/in/taiwoayomide/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/dev-ayomide" target="_blank" rel="noopener">GitHub ↗</a><a class="btn" href="https://x.com/dev_ayomide" target="_blank" rel="noopener">X ↗</a><a class="btn" href="https://medium.com/@ayomidepaul784" target="_blank" rel="noopener">Medium ↗</a><a class="btn" href="${RESUME}">Résumé</a></div>
       </div></div>`,
     mount: (el) => { $('#cmail', el).addEventListener('click', copyEmail); return () => {}; },
   },
@@ -592,6 +592,7 @@ const CONTACT = [
           <a href="https://www.linkedin.com/in/taiwoayomide/" target="_blank" rel="noopener">LinkedIn<span>↗</span></a>
           <a href="https://github.com/dev-ayomide" target="_blank" rel="noopener">GitHub<span>↗</span></a>
           <a href="https://x.com/dev_ayomide" target="_blank" rel="noopener">X<span>↗</span></a>
+          <a href="https://medium.com/@ayomidepaul784" target="_blank" rel="noopener">Medium<span>↗</span></a>
           <a href="${RESUME}">Résumé<span>pdf</span></a>
         </div>
       </div></div></div>`,
