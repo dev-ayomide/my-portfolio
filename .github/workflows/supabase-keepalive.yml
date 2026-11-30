@@ -2,35 +2,41 @@ name: Supabase Keep-Alive
 
 on:
   schedule:
-    # Runs every 2 days at 00:00 UTC
+    # Every 2 days at 00:00 UTC
     - cron: '0 0 */2 * *'
   workflow_dispatch: # Allows manual trigger
+
+permissions:
+  actions: write # needed to re-enable this workflow (see last step)
+  contents: read
 
 jobs:
   keep-alive:
     runs-on: ubuntu-latest
-    permissions:
-      actions: write
-      contents: write
-    
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Ping Supabase Database
+      - name: Ping Supabase database
         env:
           SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || secrets.SUPABASE_ANON_KEY }}
         run: |
-          if [ -z "$SUPABASE_URL" ]; then
-            echo "⚠️ SUPABASE_URL is missing. Skipping ping."
-            exit 0
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::Supabase secrets are missing. Add SUPABASE_URL and SUPABASE_ANON_KEY."
+            exit 1
           fi
-          
-          CLEAN_URL=$(echo $SUPABASE_URL | sed 's/\/$//')
-          echo "Pinging Supabase REST API..."
-          curl -s -o /dev/null -w "%{http_code}" -X GET \
-            "$CLEAN_URL/rest/v1/projects?select=id&limit=1" \
-            -H "apikey: $SUPABASE_ANON_KEY" \
-            -H "Authorization: Bearer $SUPABASE_ANON_KEY"
+          BASE=$(echo "$SUPABASE_URL" | sed 's/\/$//')
+          # Real queries against the database, so the project counts as active.
+          # --fail makes the run go red (and GitHub emails you) if a request fails.
+          for table in projects contact_messages; do
+            code=$(curl --fail --silent --show-error --output /dev/null --write-out "%{http_code}" \
+              "$BASE/rest/v1/$table?select=id&limit=1" \
+              -H "apikey: $SUPABASE_ANON_KEY" \
+              -H "Authorization: Bearer $SUPABASE_ANON_KEY")
+            echo "$table -> HTTP $code"
+          done
 
+      - name: Keep this schedule from being auto-disabled
+        # GitHub turns off scheduled workflows after 60 days without repo activity.
+        # Re-enabling the workflow on each run resets that timer.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable supabase-keepalive.yml --repo "$GITHUB_REPOSITORY"
