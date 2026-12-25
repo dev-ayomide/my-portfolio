@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { mountSite, renderCase, setNavigate, setProjects } from './engine';
+import { mountSite, renderCase, setNavigate, setProjects, setRobots } from './engine';
 import { loadProjects } from './lib/projects';
 import './site.css';
 
@@ -79,8 +79,9 @@ export function Home() {
 
   useEffect(() => {
     document.title = 'Ayomide Taiwo — AI Engineer';
+    setRobots(true);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://devayomide.vercel.app/');
-    document.querySelector('meta[name="description"]')?.setAttribute('content', 'Ayomide Taiwo is an AI-native software engineer in Lagos who builds retrieval systems, LLM assistants and AI agents with guardrails, using Python, TypeScript, pgvector and LangGraph.');
+    document.querySelector('meta[name="description"]')?.setAttribute('content', 'Ayomide Taiwo is an AI-native software engineer in Lagos who builds retrieval systems, LLM assistants and AI agents with guardrails, in Python and TypeScript. 2nd overall at Netlify Unwrapped 2026.');
     const off = mountSite((to) => navigate(to));
     let alive = true;
     getProjects().then((list) => {
@@ -121,4 +122,17 @@ export function CaseStudyPage() {
   }, [slug]);
 
   return <div className="cs page" ref={ref} aria-live="polite" />;
+}
+
+/** Any other address. The server also answers these with a 404 status. */
+export function NotFound() {
+  useEffect(() => { document.title = 'Not found — Ayomide Taiwo'; setRobots(false); }, []);
+  return (
+    <div className="cs page">
+      <article className="cs-in">
+        <h1>Not found</h1>
+        <p className="lede">That page doesn&apos;t exist. <a className="link" href="/" data-nav="/">Back to the home page</a></p>
+      </article>
+    </div>
+  );
 }

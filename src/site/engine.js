@@ -61,7 +61,7 @@ const jobs = [
   { when: 'Oct 2025 – now', d: '2025–', co: 'Campor', role: 'Co-founder, Frontend lead', pts: [['Leads the frontend, product decisions and onboarding for a ', 'live campus marketplace', '.']] },
   { when: '2023 – 2027', d: '2023–27', co: "Redeemer's University", role: 'B.Sc. Computer Science', pts: [["Dean's List twice. Gold Scholar 2023/24, Bronze Scholar 2024/25.", '', '']] },
 ];
-const awards = [['2nd', 'Interswitch × Enyata Buildathon · 500+ teams'], ['Winner', 'ALATPay Buildathon'], ['1st', 'RUNACOSS Web Design Contest'], ['2nd', 'DATICAN AI in Medicine'], ['Top 10', 'Canton Construct Ideathon'], ['10th', 'StackUp Coding Challenge'], ['Bounty', 'Hedera Origin'], ['Bounty', 'Arbitrum Builders']];
+const awards = [['2nd', 'Netlify Unwrapped 2026 · overall'], ['2nd', 'Interswitch × Enyata Buildathon · 500+ teams'], ['Winner', 'ALATPay Buildathon'], ['1st', 'RUNACOSS Web Design Contest'], ['2nd', 'DATICAN AI in Medicine'], ['Top 10', 'Canton Construct Ideathon'], ['10th', 'StackUp Coding Challenge'], ['Bounty', 'Hedera Origin'], ['Bounty', 'Arbitrum Builders']];
 const awardsHTML = () => `<div class="awards" data-rv>${awards.map(([p, e]) => `<div><b>${p}</b><span>${e}</span></div>`).join('')}</div>`;
 const jobPts = (pts) => pts.map(([a, b, c]) => `<li>${a}${b ? `<b>${b}</b>` : ''}${c}</li>`).join('');
 
@@ -397,7 +397,7 @@ const ABOUT = [
       return `<div class="sec a-statement" id="about"><div class="wrap">
         <p class="sec-label"><i></i>About</p>
         <p class="st" id="stmt">${words}</p>
-        <div class="nums">${[[2400, '+', 'support tickets indexed for AI retrieval'], [15, '', 'organisations on that platform'], [231, '', 'tests in one staged release'], [8, '', 'hackathon placings and bounties']].map(([n, s, l]) => `<div><b><span data-n="${n}">0</span>${s}</b><span>${l}</span></div>`).join('')}</div>
+        <div class="nums">${[[2400, '+', 'support tickets indexed for AI retrieval'], [15, '', 'organisations on that platform'], [231, '', 'tests in one staged release'], [9, '', 'hackathon placings and bounties']].map(([n, s, l]) => `<div><b><span data-n="${n}">0</span>${s}</b><span>${l}</span></div>`).join('')}</div>
       </div></div>`;
     },
     mount: (el) => {
@@ -468,7 +468,7 @@ const WORK = [
             <div class="det"><div class="det-in">
               <div><p>${p.overview}</p>${p.features.length ? `<h4>What it does</h4><ul>${p.features.slice(0, 4).map((f) => `<li>${f}</li>`).join('')}</ul>` : ''}
                 <h4>Stack</h4><div class="muted" style="font-size:14.5px">${p.stack.join(', ')}</div>
-                <div class="lk"><a class="link full" href="#">Full case study →</a>${p.links.live ? `<a class="link" href="${p.links.live}" target="_blank" rel="noopener">Live ↗</a>` : ''}${p.links.source ? `<a class="link" href="${p.links.source}" target="_blank" rel="noopener">Source ↗</a>` : ''}</div></div>
+                <div class="lk"><a class="link full" href="/work/${p.slug}">Full case study →</a>${p.links.live ? `<a class="link" href="${p.links.live}" target="_blank" rel="noopener">Live ↗</a>` : ''}${p.links.source ? `<a class="link" href="${p.links.source}" target="_blank" rel="noopener">Source ↗</a>` : ''}</div></div>
               <div><div class="frame"><div class="bar"><i></i><i></i><i></i><span>${host(p.links.live || p.links.source)}</span></div><div class="shots"><img class="on" src="${p.image}" alt="" loading="lazy"></div></div></div>
             </div></div>
           </div>`).join('')}</div>
@@ -496,7 +496,7 @@ const WORK = [
   {
     name: 'Gallery',
     render: () => `
-      <div class="sec w-grid" id="work"><div class="wrap">${workHead('Ten projects. The first is the one I’m proudest of; every card opens a full case study.')}
+      <div class="sec w-grid" id="work"><div class="wrap">${workHead('Selected projects. The first is the one I’m proudest of; every card opens a full case study.')}
         <div class="cards">${P.map((p, i) => `
           <button class="card${i === 0 ? ' big' : ''}" data-i="${i}" data-rv>
             <div class="frame"><div class="bar"><i></i><i></i><i></i><span>${host(p.links.live || p.links.source)}</span></div><div class="shots"><img src="${p.image}" alt="" loading="lazy"></div></div>
@@ -507,11 +507,14 @@ const WORK = [
   },
 ];
 
+/** Missing pages must stay out of search results; real pages switch indexing back on. */
+export const setRobots = (index) => $('meta[name="robots"]')?.setAttribute('content', index ? 'index, follow, max-image-preview:large' : 'noindex');
+
 /* Case-study page (rendered by the /work/:slug route) */
 function openCase(i) { if (P[i]) navigate(`/work/${P[i].slug}`); }
 export function renderCase(host, slug) {
   const i = P.findIndex((x) => x.slug === slug);
-  if (i < 0) { host.innerHTML = `<article class="cs-in"><h1>Not found</h1><p class="lede">That project doesn't exist. <a class="link" href="/" data-nav="/">Back to all work</a></p></article>`; return; }
+  if (i < 0) { host.innerHTML = `<article class="cs-in"><h1>Not found</h1><p class="lede">That project doesn't exist. <a class="link" href="/" data-nav="/">Back to all work</a></p></article>`; document.title = 'Not found — Ayomide Taiwo'; setRobots(false); return; }
   const p = P[i], n = P[(i + 1) % P.length];
   host.innerHTML = `
     <div class="cs-bar"><a class="crumb" href="/#work" data-nav="/#work">← All work</a><span class="crumb"><b>${p.title}</b></span></div>
@@ -529,6 +532,7 @@ export function renderCase(host, slug) {
       <a class="nx" href="/work/${n.slug}" data-nav="/work/${n.slug}"><span><small>Next project</small><b>${n.title}</b></span><span style="font-size:24px">→</span></a>
     </article>`;
   document.title = `${p.title} — Ayomide Taiwo`;
+  setRobots(true);
   // Per-page description + canonical so each case study can rank on its own.
   const setMeta = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
   setMeta('meta[name="description"]', 'content', `${p.title} by Ayomide Taiwo, AI engineer: ${p.summary}`);

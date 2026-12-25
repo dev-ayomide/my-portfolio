@@ -17,6 +17,7 @@ This file is a plain-text profile for AI agents and LLM tools. The human version
 
 ## Selected projects
 - Fusion — prompt to editable product video (React/Remotion scenes). 2nd of 500+ teams, Interswitch × Enyata Buildathon.
+- The Daily Diff — a two-minute crossword made from a GitHub repo's commits, with Postgres picking the words (Netlify Database). 2nd place overall, Netlify Unwrapped 2026. https://daily-diff.netlify.app
 - SeeForMe — real-time spoken navigation for blind and visually impaired users: YOLO v11 + Groq LLM + Web Speech API. 2nd, DATICAN AI in Medicine.
 - NairaLedger — payments API with idempotency keys, row-level locking and a retrying settlement queue.
 - RUNACOS Platform — 1st place, RUNACOSS Web Design Contest.

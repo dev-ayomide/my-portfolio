@@ -1,9 +1,16 @@
 {
-  "rewrites": [
+  "trailingSlash": false,
+  "redirects": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/((?!api/).*)",
+      "has": [{ "type": "host", "value": "dev-ayomide-umber.vercel.app" }],
+      "destination": "https://devayomide.vercel.app/$1",
+      "permanent": true
     }
+  ],
+  "rewrites": [
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/admin/(.*)", "destination": "/index.html" }
   ],
   "crons": [
     {

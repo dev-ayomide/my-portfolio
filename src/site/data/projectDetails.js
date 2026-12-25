@@ -31,8 +31,29 @@ export const projectDetails = {
     ],
     demoLabel: 'Watch demo',
   },
+  'the daily diff': {
+    order: 2,
+    arch: ['GitHub commits', 'Postgres full-text index', 'ts_stat() picks the words', 'Crossword grid', 'Shared team leaderboard'],
+    award: '2nd place overall',
+    event: 'Netlify Unwrapped 2026',
+    summary: "A two-minute morning crossword made from your team's commits. Solve it and you've read the changelog.",
+    overview:
+      'Nobody on a team reads the changelog, so The Daily Diff turns it into a crossword. Each clue is a real commit message with one word blanked out. Point it at any public GitHub repo and the whole team gets the same grid that day. It won 2nd place overall at Netlify Unwrapped 2026.',
+    features: [
+      'A daily puzzle for any public GitHub repo, no login required',
+      'Shared leaderboard, daily streaks and a copyable emoji result for Slack',
+      'Year in review: a heatmap of 2026 where every day is a playable puzzle',
+      'A “Show the SQL” drawer with the real queries behind each page',
+    ],
+    how: [
+      'Commits are indexed in Postgres on Netlify Database with a generated tsvector column and a GIN index.',
+      "ts_stat() compares the day's words with the repo's whole history, so distinctive words are picked inside the database. No AI writes anything.",
+      'Answers never reach the browser: words are checked against SHA-256 hashes, and the server re-verifies the grid before recording a time.',
+    ],
+    stack: ['PostgreSQL', 'Netlify Database', 'Netlify Functions', 'JavaScript', 'GitHub REST API'],
+  },
   campor: {
-    order: 4,
+    order: 5,
     award: 'Live product',
     event: 'Co-founder · Frontend lead',
     summary: "The marketplace students at Redeemer's University use to buy and sell from each other.",
@@ -52,7 +73,7 @@ export const projectDetails = {
     ],
   },
   seeforme: {
-    order: 2,
+    order: 3,
     arch: ['Phone camera', 'Socket.IO frame stream', 'Flask + YOLO v11', 'Groq LLM phrasing', 'Spoken with Web Speech API'],
     award: '2nd place',
     event: 'DATICAN AI in Medicine',
@@ -74,7 +95,7 @@ export const projectDetails = {
     demoLabel: 'Watch demo',
   },
   'runacos web design hackathon': {
-    order: 5,
+    order: 6,
     title: 'RUNACOS Platform',
     award: '1st place',
     event: 'RUNACOSS Web Design Contest',
@@ -89,7 +110,7 @@ export const projectDetails = {
     ],
   },
   'gcg3 community platform': {
-    order: 6,
+    order: 7,
     title: 'GCG3 Platform',
     award: 'Client',
     event: 'GCG3',
@@ -104,7 +125,7 @@ export const projectDetails = {
     how: ['Next.js 14 fetches posts and events from the WordPress REST API.', 'Deployed on Vercel.'],
   },
   'kingdom scholars academy website': {
-    order: 7,
+    order: 8,
     title: 'Kingdom Scholars Academy',
     award: 'Client',
     event: 'Kingdom Scholars Academy',
@@ -114,7 +135,7 @@ export const projectDetails = {
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Resend', 'Framer Motion'],
   },
   'arbitrum token app': {
-    order: 8,
+    order: 9,
     title: 'Token Management Hub',
     award: 'Bounty winner',
     event: 'Arbitrum Builders Bounty',
@@ -134,7 +155,7 @@ export const projectDetails = {
     stack: ['Next.js', 'React', 'Wagmi', 'RainbowKit', 'Ethers.js', 'Tailwind CSS', 'Arbitrum Sepolia'],
   },
   'recipe recommender': {
-    order: 3,
+    order: 4,
     arch: ['Ingredients + diet', 'React UI', 'Node.js API', 'Gemini', 'Recipes you can cook'],
     award: '10th place',
     event: 'StackUp September Coding Challenge',
@@ -147,7 +168,7 @@ export const projectDetails = {
     demoLabel: 'Watch demo',
   },
   'event ticketing generator': {
-    order: 9,
+    order: 10,
     title: 'Conference Ticket Generator',
     award: 'Personal',
     event: 'Side project',
@@ -158,7 +179,7 @@ export const projectDetails = {
     stack: ['React', 'React Router', 'Tailwind CSS', 'Cloudinary'],
   },
   'chart capstone limited website': {
-    order: 10,
+    order: 11,
     title: 'Chart Capstone Limited',
     award: 'Client',
     event: 'Chart Capstone Limited',
