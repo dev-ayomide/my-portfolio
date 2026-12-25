@@ -305,7 +305,7 @@ img { display: block; max-width: 100%; }
 .e-table .tr b { display: block; font: var(--display-w) 22px/1.25 var(--display); letter-spacing: var(--display-track); }
 .e-table .tr .rl { color: var(--t2); font-size: 14px; }
 .e-table .tr p { margin: 0; color: var(--t2); font-size: 15px; }
-.awards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--hair); border: 1px solid var(--hair); border-radius: var(--r); overflow: hidden; margin-top: 56px; }
+.awards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--hair); border: 1px solid var(--hair); border-radius: var(--r); overflow: hidden; margin-top: 56px; }
 .awards div { background: var(--bg); padding: 22px; min-height: 124px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
 .awards b { font: var(--display-w) 28px/1 var(--display); letter-spacing: var(--display-track); }
 .awards span { font-size: 13.5px; color: var(--t2); }
@@ -389,6 +389,7 @@ footer.f .wrap { display: flex; justify-content: space-between; gap: 16px; flex-
   .cs .kv { grid-template-columns: 1fr 1fr; }
   .e-rail .job, .e-table .tr { grid-template-columns: 1fr; gap: 6px; }
   .awards { grid-template-columns: 1fr 1fr; }
+  .awards div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .c-min .g { grid-template-columns: 1fr; }
   .dock { left: 12px; right: 12px; transform: none; }
 }
